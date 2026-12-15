@@ -1,0 +1,43 @@
+{
+    "name": "ComfyUI devcontainer",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/node:2": {
+            "version": "lts"
+        }
+    },
+    "remoteUser": "vscode",
+    "containerEnv": {
+        "XDG_DATA_HOME": "/home/vscode/.opencode/data",
+        "XDG_CONFIG_HOME": "/home/vscode/.opencode/config",
+        "SYCL_CACHE_PERSISTENT": "1",
+        "SYCL_CACHE_DIR": "/home/vscode/.cache/sycl"
+    },
+    // Rootless Podman: keep-groups carries the host render/video group
+    // membership into the container; plain --group-add entries cannot be
+    // mapped there. label=disable keeps SELinux from blocking /dev/dri and
+    // the workspace bind mount. --ulimit and --ipc=host are not supported
+    // rootless, so they are intentionally absent.
+    "runArgs": [
+        "--device=/dev/dri",
+        "--group-add=keep-groups",
+        "--security-opt", "label=disable"
+    ],
+    "forwardPorts": [
+        8188
+    ],
+    "mounts": [
+        "source=opencode-data,target=/home/vscode/.opencode,type=volume"
+    ],
+    "postCreateCommand": "npm install -g @opencode/cli",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python"
+            ]
+        }
+    }
+}
