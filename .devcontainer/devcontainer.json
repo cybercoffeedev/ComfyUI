@@ -32,7 +32,8 @@
     "mounts": [
         "source=opencode-data,target=/home/vscode/.opencode,type=volume"
     ],
-    "postCreateCommand": "npm install -g @opencode/cli",
+"postCreateCommand": "npm install -g @opencode/cli",
+    "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/start-comfyui.sh",
     "customizations": {
         "vscode": {
             "extensions": [
